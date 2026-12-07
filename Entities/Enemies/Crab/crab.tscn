@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://s1ple02cp5ol"]
+
+[ext_resource type="Script" uid="uid://b1dkgxx6pqpw5" path="res://Entities/Enemies/Crab/Crab.cs" id="1_03gxd"]
+[ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="2_jkyw3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4j24a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_jkyw3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
+size = Vector2(105, 94)
+
+[node name="Crab" type="CharacterBody2D" unique_id=642965619]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_03gxd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=209881757]
+sprite_frames = SubResource("SpriteFrames_4j24a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215818234]
+position = Vector2(-1.5, -1)
+shape = SubResource("RectangleShape2D_4j24a")

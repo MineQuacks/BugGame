@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bm44g3r4miese" path="res://Entities/Player/player.tscn" id="1_qns0x"]
 [ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="2_7iryo"]
 [ext_resource type="PackedScene" uid="uid://c4or275kvkgn0" path="res://Objects/Collectibles/Skills/ShrimpPunch/shrimp_punch_pickup.tscn" id="3_7iryo"]
+[ext_resource type="PackedScene" uid="uid://s1ple02cp5ol" path="res://Entities/Enemies/Crab/crab.tscn" id="4_gb5cu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gb5cu"]
 resource_name = "Ground"
@@ -154,3 +155,7 @@ metadata/_edit_lock_ = true
 [node name="ShrimpPunchPickup" parent="." unique_id=1534983224 instance=ExtResource("3_7iryo")]
 position = Vector2(991, 453)
 scale = Vector2(3, 3)
+
+[node name="Crab" parent="." unique_id=642965619 instance=ExtResource("4_gb5cu")]
+position = Vector2(634, 450)
+scale = Vector2(0.425, 0.425)

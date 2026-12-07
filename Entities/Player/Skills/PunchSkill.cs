@@ -4,10 +4,10 @@ using System.Threading.Tasks;
 
 public partial class PunchSkill : Area2D
 {
-	
+	[Export] public int Damage = 20;
 	[Export] public float PunchDuration = 0.1f;
 	[Export] public float PunchReload = 0.5f;
-	[Export] public Vector2 BaseScale = new Vector2(0.8f,1f);
+	[Export] public Vector2 BaseScale = new Vector2(1.5f,1f);
 	[Export] public float Offset = 8f;
 	private bool _canPunch = true;
 	private int _facingDir = 1;
@@ -17,7 +17,7 @@ public partial class PunchSkill : Area2D
 	{
 		Monitoring = false;
 		Position = new Vector2(Offset,0);
-		//BodyEntered += OnBodyEntered;
+		BodyEntered += _on_body_entered;
 		sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		sprite.Visible = false;
 	}
@@ -56,6 +56,13 @@ public partial class PunchSkill : Area2D
 		//give punch again
 		await ToSignal(GetTree().CreateTimer(PunchReload),SceneTreeTimer.SignalName.Timeout);
 		_canPunch=true;
+	}
+	public void _on_body_entered(Node2D body)
+	{
+		if (body.IsInGroup("Enemy"))
+		{
+			(body as Enemy).TakeDamage(Damage);
+		}
 	}
 
 }
