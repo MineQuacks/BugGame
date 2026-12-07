@@ -12,6 +12,8 @@ public partial class Crab : Enemy
 
 	public override void _PhysicsProcess(double delta)
 	{
+		if(CurrentHealth<=0)Die();
+		if(HandleKnockback(delta))return;
 		base._PhysicsProcess(delta);
 		Vector2 newVelocity = Velocity;
 		if (!IsOnFloor())

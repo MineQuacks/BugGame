@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 public partial class PunchSkill : Area2D
 {
 	[Export] public int Damage = 20;
+	[Export] public Vector2 Knockback = new Vector2(130,-140);
+	[Export] public float StunTime = 0.2f;
 	[Export] public float PunchDuration = 0.1f;
 	[Export] public float PunchReload = 0.5f;
 	[Export] public Vector2 BaseScale = new Vector2(1.5f,1f);
@@ -61,7 +63,9 @@ public partial class PunchSkill : Area2D
 	{
 		if (body.IsInGroup("Enemy"))
 		{
-			(body as Enemy).TakeDamage(Damage);
+			Vector2 knock = Knockback;
+			knock.X *= _facingDir;
+			(body as Enemy).TakeDamage(Damage,knock,StunTime);
 		}
 	}
 
