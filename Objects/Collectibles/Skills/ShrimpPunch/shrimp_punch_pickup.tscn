@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c4or275kvkgn0"]
+
+[ext_resource type="Script" uid="uid://cuiugvtf64fht" path="res://Objects/Collectibles/Skills/ShrimpPunch/ShrimpPunchPickup.cs" id="1_l618b"]
+[ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="2_7rugb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l618b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7rugb")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4j24a"]
+
+[node name="ShrimpPunchPickup" type="Area2D" unique_id=1534983224]
+script = ExtResource("1_l618b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=843207321]
+position = Vector2(0, 2.842171e-14)
+scale = Vector2(0.16210939, 0.16406251)
+sprite_frames = SubResource("SpriteFrames_l618b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=206502167]
+shape = SubResource("CircleShape2D_4j24a")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

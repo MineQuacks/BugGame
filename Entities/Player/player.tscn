@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bm44g3r4miese"]
 
-[ext_resource type="Script" uid="uid://b7jcsnnwhegpa" path="res://Entities/Player/player.gd" id="1_3uyv8"]
+[ext_resource type="Script" uid="uid://b1khlx0bwvevs" path="res://Entities/Player/Player.cs" id="1_3uyv8"]
 [ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="1_mv1ah"]
+[ext_resource type="Script" uid="uid://dmr5ueq2fge4a" path="res://Entities/Player/Skills/PunchSkill.cs" id="3_lu8i8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4j24a"]
 animations = [{
@@ -16,6 +17,20 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4j24a"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3uyv8"]
+size = Vector2(47.5, 13)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3uyv8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mv1ah")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="player" type="CharacterBody2D" unique_id=1993044333]
 collision_mask = 2
 script = ExtResource("1_3uyv8")
@@ -26,3 +41,17 @@ sprite_frames = SubResource("SpriteFrames_4j24a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=904438168]
 shape = SubResource("CapsuleShape2D_4j24a")
+
+[node name="PunchSkill" type="Area2D" parent="CollisionShape2D" unique_id=1025770883]
+position = Vector2(8, -1)
+scale = Vector2(0.8, 1)
+script = ExtResource("3_lu8i8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/PunchSkill" unique_id=1369383534]
+position = Vector2(11.25, 4)
+shape = SubResource("RectangleShape2D_3uyv8")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D/PunchSkill" unique_id=960016725]
+position = Vector2(11, 4)
+scale = Vector2(0.390625, 0.10546875)
+sprite_frames = SubResource("SpriteFrames_3uyv8")
