@@ -53,7 +53,6 @@ public abstract partial class Enemy : CharacterBody2D
 		// Smoothly slow down the horizontal launch
 		velocity.X = Mathf.MoveToward(velocity.X, 0, (float)delta);
 		velocity.Y = Mathf.MoveToward(velocity.Y, 0, (float)delta);
-		GD.Print(Velocity);
 		MoveAndSlide();
 		return true;
 	}

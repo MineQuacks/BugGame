@@ -17,6 +17,9 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4j24a"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lu8i8"]
+radius = 2.969762
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3uyv8"]
 size = Vector2(47.5, 13)
 
@@ -42,20 +45,30 @@ sprite_frames = SubResource("SpriteFrames_4j24a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=904438168]
 shape = SubResource("CapsuleShape2D_4j24a")
 
-[node name="PunchSkill" type="Area2D" parent="CollisionShape2D" unique_id=1025770883]
+[node name="HurtBox" type="Area2D" parent="." unique_id=486103410]
+scale = Vector2(3.7040002, 1)
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1756546194]
+position = Vector2(1.0587912e-22, 5.9604645e-08)
+shape = SubResource("CapsuleShape2D_lu8i8")
+
+[node name="PunchSkill" type="Area2D" parent="." unique_id=1025770883]
+visible = false
 position = Vector2(8, -1)
 scale = Vector2(0.8, 1)
 collision_layer = 0
 collision_mask = 6
 script = ExtResource("3_lu8i8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionShape2D/PunchSkill" unique_id=1369383534]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PunchSkill" unique_id=1369383534]
 position = Vector2(11.25, 4)
 shape = SubResource("RectangleShape2D_3uyv8")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CollisionShape2D/PunchSkill" unique_id=960016725]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PunchSkill" unique_id=960016725]
 position = Vector2(11, 4)
 scale = Vector2(0.390625, 0.10546875)
 sprite_frames = SubResource("SpriteFrames_3uyv8")
 
-[connection signal="body_entered" from="CollisionShape2D/PunchSkill" to="CollisionShape2D/PunchSkill" method="_on_body_entered"]
+[connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
+[connection signal="body_entered" from="PunchSkill" to="PunchSkill" method="_on_body_entered"]

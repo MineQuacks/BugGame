@@ -5,10 +5,13 @@ public partial class Player : CharacterBody2D
 {
 	public const float Speed = 300.0f;
 	public const float JumpVelocity = -400.0f;
-
+	[Export]public int MaxHealth=100;
+	public int currentHealth=100;
+	private bool _canBeHit = true;
 	public override void _Ready()
 	{
 		AddToGroup("Player");
+		GetNode<Area2D>("HurtBox").BodyEntered += _on_hurt_box_body_entered;
 	}
 
 
@@ -42,5 +45,22 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+	}
+	public async void GetDamage(int damage)
+	{
+		if(!_canBeHit)return;
+		_canBeHit=false;
+		currentHealth -= damage;
+		GD.Print("Player health: " + currentHealth);
+		await ToSignal(GetTree().CreateTimer(0.2),SceneTreeTimer.SignalName.Timeout);
+		_canBeHit = true;
+	}
+	public void _on_hurt_box_body_entered(Node2D body)
+	{
+		GD.Print("entered");
+		if (body.IsInGroup("Enemy"))
+		{
+			GetDamage((body as Enemy).Damage);
+		}
 	}
 }
