@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b1khlx0bwvevs" path="res://Entities/Player/Player.cs" id="1_3uyv8"]
 [ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="1_mv1ah"]
 [ext_resource type="Script" uid="uid://dmr5ueq2fge4a" path="res://Entities/Player/Skills/PunchSkill.cs" id="3_lu8i8"]
+[ext_resource type="Script" uid="uid://bsuqpd2uyc2mj" path="res://Entities/Player/Skills/SnakeSkill.cs" id="4_tekja"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_4j24a"]
 animations = [{
@@ -34,6 +35,20 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
+size = Vector2(150, 12)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ku4xe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mv1ah")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="player" type="CharacterBody2D" unique_id=1993044333]
 collision_mask = 2
 script = ExtResource("1_3uyv8")
@@ -54,7 +69,6 @@ position = Vector2(1.0587912e-22, 5.9604645e-08)
 shape = SubResource("CapsuleShape2D_lu8i8")
 
 [node name="PunchSkill" type="Area2D" parent="." unique_id=1025770883]
-visible = false
 position = Vector2(8, -1)
 scale = Vector2(0.8, 1)
 collision_layer = 0
@@ -69,6 +83,18 @@ shape = SubResource("RectangleShape2D_3uyv8")
 position = Vector2(11, 4)
 scale = Vector2(0.390625, 0.10546875)
 sprite_frames = SubResource("SpriteFrames_3uyv8")
+
+[node name="SnakeSkill" type="Area2D" parent="." unique_id=975855589]
+script = ExtResource("4_tekja")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SnakeSkill" unique_id=1517354624]
+position = Vector2(66, 0)
+shape = SubResource("RectangleShape2D_4j24a")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="SnakeSkill" unique_id=791564483]
+position = Vector2(70, 0.4999998)
+scale = Vector2(1.1328125, 0.1015625)
+sprite_frames = SubResource("SpriteFrames_ku4xe")
 
 [connection signal="body_entered" from="HurtBox" to="." method="_on_hurt_box_body_entered"]
 [connection signal="body_entered" from="PunchSkill" to="PunchSkill" method="_on_body_entered"]

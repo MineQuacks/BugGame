@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://c4or275kvkgn0" path="res://Objects/Collectibles/Skills/ShrimpPunch/shrimp_punch_pickup.tscn" id="3_7iryo"]
 [ext_resource type="PackedScene" uid="uid://ci6ideft5mjd6" path="res://Objects/Collectibles/Skills/DoubleJump/double_jump_pickup.tscn" id="4_g2cnh"]
 [ext_resource type="PackedScene" uid="uid://s1ple02cp5ol" path="res://Entities/Enemies/Crab/crab.tscn" id="4_gb5cu"]
+[ext_resource type="PackedScene" uid="uid://b5uvgaa0vwfaw" path="res://Objects/Collectibles/Skills/Snake/snake_pickup.tscn" id="5_jcfji"]
+[ext_resource type="PackedScene" uid="uid://84e0jlg4xmbk" path="res://Objects/World/Trunk/trunk.tscn" id="6_bb3wx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gb5cu"]
 resource_name = "Ground"
@@ -145,7 +147,7 @@ sources/0 = SubResource("TileSetAtlasSource_gb5cu")
 [node name="TestArea" type="Node2D" unique_id=500570399]
 
 [node name="player" parent="." unique_id=1993044333 instance=ExtResource("1_qns0x")]
-position = Vector2(444, 452)
+position = Vector2(510, 436.00003)
 scale = Vector2(1.5, 1.5)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1854864276]
@@ -154,13 +156,21 @@ tile_set = SubResource("TileSet_4j24a")
 metadata/_edit_lock_ = true
 
 [node name="ShrimpPunchPickup" parent="." unique_id=1534983224 instance=ExtResource("3_7iryo")]
-position = Vector2(93, 407.00003)
+position = Vector2(37, 444.00003)
 scale = Vector2(3, 3)
 
 [node name="DoubleJumpPickup" parent="." unique_id=1173821935 instance=ExtResource("4_g2cnh")]
-position = Vector2(223, 409)
+position = Vector2(123, 444)
+scale = Vector2(3, 3)
+
+[node name="SnakePickup" parent="." unique_id=1354418489 instance=ExtResource("5_jcfji")]
+position = Vector2(209, 442)
 scale = Vector2(3, 3)
 
 [node name="Crab" parent="." unique_id=642965619 instance=ExtResource("4_gb5cu")]
 position = Vector2(907, 497)
 scale = Vector2(0.425, 0.425)
+
+[node name="Trunk" parent="." unique_id=541142081 instance=ExtResource("6_bb3wx")]
+position = Vector2(449, 306.00003)
+scale = Vector2(3.170343, 2.9304962)

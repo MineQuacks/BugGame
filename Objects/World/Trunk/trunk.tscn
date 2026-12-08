@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://84e0jlg4xmbk"]
+
+[ext_resource type="Script" uid="uid://db0l46vbwrutn" path="res://Objects/World/Trunk/Trunk.cs" id="1_8d6mf"]
+[ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="2_qdo0i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4j24a"]
+size = Vector2(27, 45)
+
+[node name="Trunk" type="StaticBody2D" unique_id=541142081]
+script = ExtResource("1_8d6mf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1632897894]
+position = Vector2(-0.5, 0.5)
+scale = Vector2(0.7017061, 0.5867566)
+shape = SubResource("RectangleShape2D_4j24a")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=772506627]
+scale = Vector2(0.1589803, 0.2200337)
+texture = ExtResource("2_qdo0i")

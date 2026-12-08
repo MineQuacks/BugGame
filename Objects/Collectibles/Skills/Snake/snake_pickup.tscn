@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b5uvgaa0vwfaw"]
+
+[ext_resource type="Texture2D" uid="uid://drwjke2r7ey8b" path="res://Shared/icon.svg" id="1_fpjkh"]
+[ext_resource type="Script" uid="uid://dn0pvmdm23smy" path="res://Objects/Collectibles/Skills/Snake/SnakePickup.cs" id="1_lcfyc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lcfyc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_fpjkh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lsggj"]
+
+[node name="SnakePickup" type="Area2D" unique_id=1354418489]
+script = ExtResource("1_lcfyc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1116557970]
+position = Vector2(0, 2.842171e-14)
+scale = Vector2(0.16210939, 0.16406251)
+sprite_frames = SubResource("SpriteFrames_lcfyc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=262252761]
+shape = SubResource("CircleShape2D_lsggj")

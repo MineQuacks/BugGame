@@ -8,7 +8,8 @@ public partial class Player : CharacterBody2D
 	[Export]public int MaxHealth=100;
 	public int currentHealth=100;
 	private bool _canBeHit = true;
-	private bool _doubleJumpAvailable = true;
+	public bool doubleJumpAvailable = true;
+	public bool canMove = true;
 	public override void _Ready()
 	{
 		AddToGroup("Player");
@@ -27,19 +28,20 @@ public partial class Player : CharacterBody2D
 		}
 
 		// Handle Jump.
-		if (Input.IsActionJustPressed("jump")){
+		if (canMove && Input.IsActionJustPressed("jump")){
 			if (IsOnFloor()){
 				velocity.Y = JumpVelocity;
-				_doubleJumpAvailable = true;
-			}else if(SaveDataManager.Instance.Data.UnlockedDoubleJump && _doubleJumpAvailable){
+				doubleJumpAvailable = true;
+			}else if(SaveDataManager.Instance.Data.UnlockedDoubleJump && doubleJumpAvailable){
 				velocity.Y = JumpVelocity;
-				_doubleJumpAvailable = false;
+				doubleJumpAvailable = false;
 			}
 		}
 
 		// Get the input direction and handle the movement/deceleration.
 		// As good practice, you should replace UI actions with custom gameplay actions.
 		float direction = Input.GetAxis("moveLeft", "moveRight");
+		if(!canMove)direction=0;
 		if (direction != 0)
 		{
 			velocity.X = direction * Speed;

@@ -7,6 +7,7 @@ public class GameData
 {
 	public bool UnlockedShrimpPunch{get;set;}
 	public bool UnlockedDoubleJump{get;set;}
+	public bool UnlockedSnake{get;set;}
 }
 
 public sealed class SaveDataManager
