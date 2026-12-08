@@ -6,6 +6,7 @@ using System.Text.Json;
 public class GameData
 {
 	public bool UnlockedShrimpPunch{get;set;}
+	public bool UnlockedDoubleJump{get;set;}
 }
 
 public sealed class SaveDataManager
@@ -39,6 +40,8 @@ public sealed class SaveDataManager
 			string jsonString = file.GetAsText();
 			Data = JsonSerializer.Deserialize<GameData>(jsonString);
 			GD.Print("Game Loaded!");
+			GD.Print("Can double jump: " + Data.UnlockedDoubleJump.ToString());
+			GD.Print("Can shrimp punch: " + Data.UnlockedShrimpPunch.ToString());
 		}else
 		{
 			GD.Print("No save file found. Creating a new one with default values...");

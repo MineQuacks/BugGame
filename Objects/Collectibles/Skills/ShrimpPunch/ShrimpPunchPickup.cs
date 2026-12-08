@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class ShrimpPunchPickup : Node2D
+public partial class ShrimpPunchPickup : Area2D
 {
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -10,6 +10,7 @@ public partial class ShrimpPunchPickup : Node2D
 		{
 			QueueFree();
 		}
+		BodyEntered += _on_body_entered;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

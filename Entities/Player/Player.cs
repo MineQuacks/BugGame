@@ -8,6 +8,7 @@ public partial class Player : CharacterBody2D
 	[Export]public int MaxHealth=100;
 	public int currentHealth=100;
 	private bool _canBeHit = true;
+	private bool _doubleJumpAvailable = true;
 	public override void _Ready()
 	{
 		AddToGroup("Player");
@@ -26,9 +27,14 @@ public partial class Player : CharacterBody2D
 		}
 
 		// Handle Jump.
-		if (Input.IsActionJustPressed("jump") && IsOnFloor())
-		{
-			velocity.Y = JumpVelocity;
+		if (Input.IsActionJustPressed("jump")){
+			if (IsOnFloor()){
+				velocity.Y = JumpVelocity;
+				_doubleJumpAvailable = true;
+			}else if(SaveDataManager.Instance.Data.UnlockedDoubleJump && _doubleJumpAvailable){
+				velocity.Y = JumpVelocity;
+				_doubleJumpAvailable = false;
+			}
 		}
 
 		// Get the input direction and handle the movement/deceleration.
